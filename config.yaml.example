@@ -1,0 +1,83 @@
+# 系统配置文件示例
+# 复制此文件为 config.yaml 并填入实际配置
+
+# GitHub配置
+github:
+  token: ""  # GitHub Personal Access Token (可选，用于提高API限流)
+  timeout: 30  # 请求超时时间（秒）
+  max_retries: 3  # 最大重试次数
+
+# 代码解析配置
+code_analysis:
+  supported_languages:
+    - python
+    - java
+    - javascript
+    - go
+    - typescript
+  max_file_size: 1048576  # 最大文件大小（字节），1MB
+  ignore_patterns:
+    - "**/node_modules/**"
+    - "**/__pycache__/**"
+    - "**/.git/**"
+    - "**/dist/**"
+    - "**/build/**"
+
+# 场景1：问答对生成配置
+scenario1:
+  num_samples: 100  # 默认生成数量
+  question_types:
+    - code_search
+    - function_understanding
+    - implementation_details
+    - best_practices
+  difficulty_levels:
+    - easy
+    - medium
+    - hard
+  min_confidence: 0.7  # 最小置信度阈值
+
+# 场景2：设计方案生成配置
+scenario2:
+  architecture_patterns:
+    - microservices
+    - monolithic
+    - layered
+    - mvc
+  design_patterns:
+    - factory
+    - observer
+    - strategy
+    - singleton
+  min_complexity: low
+  max_complexity: high
+
+# 数据验证配置
+validation:
+  enable_auto_validation: true
+  check_code_paths: true
+  check_syntax: true
+  sample_rate: 0.1  # 采样验证比例
+
+# 输出配置
+output:
+  default_format: jsonl  # json, jsonl, csv
+  output_dir: "data/output"
+  cache_dir: "data/cache"
+  include_metadata: true
+  include_trace: true
+
+# LLM配置（可选，用于增强生成质量）
+llm:
+  provider: "openai"  # openai, local
+  model: "gpt-3.5-turbo"
+  api_key: ""  # API密钥
+  temperature: 0.7
+  max_tokens: 2000
+
+# 日志配置
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/system.log"
+
